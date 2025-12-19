@@ -1,0 +1,3 @@
+client_id = "YOUR CLIENT ID"
+client_secrets = "YOUR CLIENT ID"
+redirect_uri = "http://localhost:8080/oauth/callback"

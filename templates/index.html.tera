@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome</title>
+  <style>
+    body {
+      background: #0f1220;
+      color: #eaeaf0;
+      font-family: system-ui, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .container {
+      text-align: center;
+      background: #171a2b;
+      padding: 2.5rem 3rem;
+      border-radius: 18px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.45);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.8rem;
+    }
+
+    p {
+      margin: 0 0 1.8rem 0;
+      opacity: 0.85;
+      font-size: 0.95rem;
+    }
+
+    a.login-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #4f5dff;
+      color: white;
+      padding: 0.7rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    a.login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(79,93,255,.45);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Welcome</h1>
+    <p>Sign in to continue</p>
+
+    <a class="login-btn" href="/login">
+      Log in
+    </a>
+  </div>
+</body>
+</html>
+

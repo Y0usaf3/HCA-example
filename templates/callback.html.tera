@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Identity</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: #0f1220;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #eaeaf0;
+    }
+
+    .card {
+      background: #171a2b;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 400px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #232766;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .avatar svg {
+      width: 36px;
+      height: 36px;
+      fill: #ffffff;
+    }
+
+    .name {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: #2c3055;
+      margin-top: 0.3rem;
+    }
+
+    .verified { background: #1f6f4a; }
+    .pending { background: #7a5c1e; }
+    .rejected { background: #7a1e2a; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #2a2f55;
+    }
+
+    .row .label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex: 0 0 auto;
+    }
+
+    .row .value {
+      text-align: right;     
+    }
+
+    .row svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      fill: #9aa0ff;
+    }
+
+    .scopes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .scope {
+      background: #232766;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+    }
+
+    .addresses {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .address {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      padding: 0.3rem 0.5rem;
+      background: #232766;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- Header -->
+    <div class="header">
+      <div class="avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="name">{{ identity.first_name }} {{ identity.last_name }}</div>
+        {% if identity.verification_status %}
+        <div class="badge {{ identity.verification_status }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5 1.41-1.41L9 13.38l7.09-7.09 1.41 1.41z"/></svg>
+          {{ identity.verification_status | upper }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Rows -->
+    <div class="row">
+      <div class="label">
+        <svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H2V4H20V5H21V18H20V19H2V18H1V5M3 17H19V9H18V10H16V11H14V12H12V13H10V12H8V11H6V10H4V9H3V17M19 6H3V7H5V8H7V9H9V10H13V9H15V8H17V7H19V6Z"></path></svg>
+        Email
+      </div>
+      <div class="value">{{ identity.primary_email }}</div>
+    </div>
+
+    {% if identity.slack_id %}
+    <div class="row">
+      <div class="label">
+        <svg width="24" height="24" viewBox="0 0 48 48"><path d="M11.2,29.8a4.6,4.6,0,0,1-4.6,4.6,4.6,4.6,0,0,1,0-9.2h4.6Z M13.6,29.8a4.6,4.6,0,0,1,9.2,0V41.4a4.6,4.6,0,0,1-9.2,0Z M18.2,11.2a4.6,4.6,0,0,1-4.6-4.6,4.6,4.6,0,0,1,9.2,0v4.6Z M18.2,13.6a4.6,4.6,0,1,1,0,9.2H6.6a4.6,4.6,0,0,1,0-9.2Z M36.8,18.2a4.6,4.6,0,0,1,4.6-4.6,4.6,4.6,0,1,1,0,9.2H36.8Z M34.4,18.2a4.6,4.6,0,1,1-9.2,0V6.6a4.6,4.6,0,1,1,9.2,0Z M29.8,36.8a4.6,4.6,0,0,1,4.6,4.6,4.6,4.6,0,1,1-9.2,0V36.8Z M29.8,34.4a4.6,4.6,0,0,1,0-9.2H41.4a4.6,4.6,0,1,1,0,9.2Z"/></svg>
+        Slack
+      </div>
+      <div class="value">{{ identity.slack_id }}</div>
+    </div>
+    {% endif %}
+
+    {% if identity.phone_number %}
+    <div class="row">
+      <div class="label">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79a15.093 15.093 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.11-.21c1.2.48 2.5.73 3.83.73a1 1 0 0 1 1 1v3.5a1 1 0 0 1-1 1C10.29 22 2 13.71 2 4a1 1 0 0 1 1-1H6.5a1 1 0 0 1 1 1c0 1.33.25 2.63.73 3.83a1 1 0 0 1-.21 1.11l-2.2 2.2z"/></svg>
+        Phone
+      </div>
+      <div class="value">{{ identity.phone_number }}</div>
+    </div>
+    {% endif %}
+
+    <!-- Addresses -->
+    {% if identity.addresses %}
+    <div class="section">
+      <strong>Addresses</strong>
+      <div class="addresses">
+        {% for addr in identity.addresses %}
+        <div class="address">
+          {{ addr.line_1 }}<br>
+          {{ addr.city }}, {{ addr.state }} {{ addr.postal_code }}<br>
+          {{ addr.country }}{% if addr.primary %} (Primary){% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Scopes -->
+    {% if scopes %}
+    <div class="section">
+      <strong>Scopes</strong>
+      <div class="scopes">
+        {% for scope in scopes %}
+          <div class="scope">{{ scope }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>
+
